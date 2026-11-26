@@ -16,7 +16,10 @@
     {%endif%}
     
     <button type="button" class="btn btn-primary fa fa-download" onclick="printfacture('{{facture.id}}')">
-        facture
+        Imprimer
+    </button>
+    <button type="button" class="btn btn-primary fa fa-download" onclick="printfacturecachet('{{facture.id}}')">
+        Imprimer cachet
     </button>
     {% if facture.isaccount %}
     <div class="bg-success p-2 rounded text-white">Deja Comptabilisé</div>

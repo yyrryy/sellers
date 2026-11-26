@@ -3693,6 +3693,8 @@ def getsupplierlow(request):
 
 def factureprint(request, id):
     order=SalesHistory.objects.get(pk=id)
+    cachet=request.GET.get('cachet')=='1'
+    print('cachet>>>>>>>>>>>>>', cachet)
     orderitems=PurchasedProduct.objects.filter(invoice=order)
     # split the orderitems into chunks of 10 items
     orderitems=list(orderitems)
@@ -3703,6 +3705,7 @@ def factureprint(request, id):
         'facture':order,
         'orderitems':orderitems,
         'tva':tva,
+        'cachet':cachet,
         'ttc':order.grand_total,
         'ht':round(float(order.grand_total)-tva, 2),
     }
@@ -4426,6 +4429,8 @@ def loadmorebons(request):
     })
 def factureprint(request):
     id=request.GET.get('id')
+    cachet=request.GET.get('cachet')=='1'
+    print('cachet>>>>>>>>>>>>>', cachet)
     order=Facture.objects.get(pk=id)
     orderitems=Outfacture.objects.filter(facture=order)
     orderitems=[orderitems[i:i+37] for i in range(0, len(orderitems), 37)]
@@ -4460,7 +4465,8 @@ def factureprint(request):
         'tva':tva,
         'ttc':order.total,
         'ht':round(float(order.total)-tva, 2),
-        'sold':sold
+        'sold':sold,
+        'cachet':cachet,
     }
     return render(request, 'products/factureprint.html', ctx)
 
