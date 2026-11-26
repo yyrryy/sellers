@@ -10,7 +10,7 @@ from django.http import HttpResponseRedirect
 from django.urls import reverse, reverse_lazy
 from django.db.models import Sum, F
 from django.utils import timezone
-
+from datetime import datetime
 from pis_com.models import Customer
 from pis_com.forms import CustomerForm,FeedBackForm
 
@@ -165,12 +165,12 @@ class HomePageView(ListView):
             )
         )
         today_sales_sum = PaymentClient.objects.filter(
-            date=timezone.now().date()
+            date__date=datetime.now()
         ).aggregate(
             total_sales=Sum('amount')
         )['total_sales'] or 0
         today_sales_sum_espece = PaymentClient.objects.filter(
-            date=timezone.now().date(),
+            date__date=datetime.now(),
             mode='espece'
         ).aggregate(
             total_sales=Sum('amount')
