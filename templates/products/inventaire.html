@@ -44,6 +44,7 @@
                 </th>
                 <th>Designation</th>
                 <th>Stock</th>
+                <th>Etagere</th>
             </thead>
             <tbody class="inventaire">
                 {% for i in products %}
@@ -56,6 +57,9 @@
                     </td>
                     <td>
                         {{i.stock |floatformat:-2}}
+                    </td>
+                    <td>
+                        {%if i.etagere%}- {{i.etagere.upper}}{%endif%} 
                     </td>
                 </tr>
                 {% endfor %}
